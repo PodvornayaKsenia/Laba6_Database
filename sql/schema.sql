@@ -4,26 +4,26 @@ BEGIN;
 
 CREATE SCHEMA catalog;
 
-Таблица звёзд
+-- Таблица звёзд
 CREATE TABLE catalog.stars (
 	id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	name text NOT NULL UNIQUE CHECK (length(trim(name)) BETWEEN 1 AND 100),
 	distance_pc numeric CHECK (distance_pc > 0)
 );
 
-Таблица методов обнаружения
+-- Таблица методов обнаружения
 CREATE TABLE catalog.methods (
 	id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	name text NOT NULL UNIQUE
 );
 
-Таблица обсерваторий
+-- Таблица обсерваторий
 CREATE TABLE catalog.observatories (
 	id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	name text NOT NULL UNIQUE
 );
 
-Таблица планет
+-- Таблица планет
 CREATE TABLE catalog.planets (
 	id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	name text NOT NULL UNIQUE CHECK (length(trim(name)) BETWEEN 1 AND 100),
@@ -35,19 +35,19 @@ CREATE TABLE catalog.planets (
 	discovery_year integer NOT NULL CHECK (discovery_year BETWEEN 1988 AND 2100)
 );
 
-Таблица обитаемости
+-- Таблица обитаемости
 CREATE TABLE catalog.habitability (
 	planet_id integer PRIMARY KEY REFERENCES catalog.planets(id) ON DELETE CASCADE,
 	in_zone boolean NOT NULL,
 	equilibrium_k numeric CHECK (equilibrium_k > 0)
 );
 
-Индексы для внешних ключей
+-- Индексы для внешних ключей
 CREATE INDEX ON catalog.planets(star_id);
 CREATE INDEX ON catalog.planets(method_id);
 CREATE INDEX ON catalog.planets(observatory_id);
 
-Расчёт балла обитаемости
+-- Расчёт балла обитаемости
 CREATE VIEW catalog.assessment AS
 SELECT
 	p.id,
