@@ -8,7 +8,6 @@
 
 class Window : public QMainWindow {
 	public:
-		Database& db;
 		CatalogQueries queries;
 
 		QComboBox* reports = nullptr;

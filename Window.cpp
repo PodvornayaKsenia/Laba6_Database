@@ -8,7 +8,7 @@
 #include <QAbstractItemView>
 #include <exception>
 
-Window::Window(Database& db) : db(db), queries(db) {
+Window::Window(Database& db) : queries(db) {
 	setWindowTitle("Каталог экзопланет");
 	resize(900, 600);
 

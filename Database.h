@@ -12,7 +12,5 @@ class Database {
 		~Database();
 		void Connect(const QString& host, const QString& password);
 		QSqlQuery Execute(const QString& sql, const QVariantList& values = {});
-		void Begin();
-		void Commit();
-		void Rollback();
+		
 };
